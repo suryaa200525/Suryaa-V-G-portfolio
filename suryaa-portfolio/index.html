@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suryaa V G – Software Developer | Generative AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Custom cursor elements (styled in style.css) -->
+<div id="cd"></div><div id="cur"></div>
+<!-- ===== NAVBAR: links, resume button, theme toggle ===== -->
+<nav>
+<a href="#home" class="logo">Suryaa<span>.</span></a>
+<div class="links" id="lk"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<div class="nr"><a class="btn p s" href="https://drive.google.com/file/d/1-R-VYo_AUFMA_lWyFJNjZySx8xkTvykA/view?usp=drivesdk" target="_blank" rel="noopener">Download resume</a><button id="th" aria-label="Switch theme">☀</button><button id="mb" aria-label="Menu">☰</button></div>
+</nav>
+
+<!-- ===== HERO: intro on the left, photo on the right ===== -->
+<section id="home">
+<div>
+<div class="hi">Hi, I’m</div>
+<h1>Suryaa <em>V G</em></h1>
+<div class="role" id="ty"></div>
+<p class="lead">B.Tech IT graduate (CGPA 8.63) who builds web applications and connects them to AI with the Gemini API and prompt engineering. Currently training as a Generative AI Engineer at Tech Panda.</p>
+<div class="row"><a class="btn p" href="#projects">View my projects</a><a class="btn" href="https://drive.google.com/file/d/1-R-VYo_AUFMA_lWyFJNjZySx8xkTvykA/view?usp=drivesdk" target="_blank" rel="noopener">Download resume</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<div class="pic"><img src="images/suryaa.jpg" alt="Portrait of Suryaa V G"><div class="badge b1">🏆 Innovate 2K25 – 3rd place</div><div class="badge b2">✨ Generative AI</div></div>
+</section>
+
+<!-- ===== ABOUT: summary, education, stats ===== -->
+<section id="about" class="rv">
+<h2>About me</h2>
+<p class="sub">Developer from Chennai who turns product requirements into working, AI-powered features.</p>
+<div class="abt">
+<div>
+<p>I’m a Software Developer with hands-on experience in Python, JavaScript, HTML and CSS. I build front-end interfaces, wire them to back-end logic, and add AI features using the Gemini API.</p>
+<p>I completed a front-end internship at Greatify.ai, led a team to a podium finish at Innovate 2K25, and I’m now in Generative AI Engineer training at Tech Panda. I’m looking for a Software Developer or Generative AI Engineer role.</p>
+<div class="row"><a class="btn" href="https://drive.google.com/file/d/1-R-VYo_AUFMA_lWyFJNjZySx8xkTvykA/view?usp=drivesdk" target="_blank" rel="noopener">Download resume</a></div>
+</div>
+<div class="card"><h3>Education</h3>
+<p><b>B.Tech, Information Technology</b><br><span style="color:var(--mu)">Velammal Institute of Technology, Anna University · 2022–2026 · CGPA 8.63</span></p>
+<p style="margin-bottom:0"><b>HSC</b><br><span style="color:var(--mu)">Sri Venkateswara Matriculation Higher Secondary School, Chennai · 2021–2022 · 84.16%</span></p></div>
+</div>
+<div class="stats"><div><b data-n="8.63">0</b><span>CGPA</span></div><div><b data-n="4">0</b><span>Projects built</span></div><div><b data-n="2">0</b><span>Competition podiums</span></div><div><b data-n="3">0</b><span>Internship frontend builds</span></div></div>
+</section>
+
+<!-- ===== SKILLS: grouped tags ===== -->
+<section id="skills" class="rv">
+<h2>Skills</h2>
+<p class="sub">Tools I use to design, build and ship AI-powered web apps.</p>
+<div>
+<div class="card">
+<div class="sk"><h3>Languages and frameworks</h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">Pandas</span><span class="tag">NumPy</span></div></div>
+<div class="sk"><h3>Generative AI and tools</h3><div class="tags"><span class="tag">Generative AI</span><span class="tag">AI Integration</span><span class="tag">Gemini API</span><span class="tag">Prompt Engineering</span><span class="tag">RAG</span><span class="tag">LLM Fundamentals</span><span class="tag">Machine Learning Basics</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Figma</span><span class="tag">MySQL</span><span class="tag">Vercel</span></div></div>
+<div class="sk" style="margin:0"><h3>Soft skills</h3><div class="tags"><span class="tag">Problem-solving</span><span class="tag">Team collaboration</span><span class="tag">Leadership</span><span class="tag">Time management</span></div></div>
+</div>
+</div>
+</section>
+<!-- ===== PROJECTS: one .card.pc per project ===== -->
+<section id="projects" class="rv">
+<h2>Projects</h2>
+<p class="sub">Web apps that connect clean interfaces to real logic and AI.</p>
+<div class="grid">
+<div class="card pc"><h3>SmartPlace</h3><div class="t">AI-driven college job and internship portal</div><p>Campus recruitment platform that automates applications and placement for students, recruiters and coordinators through role-based dashboards. Resume matching uses TF-IDF, cosine similarity and KNN, and a central system reduces manual tracking.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">ML</span></div></div>
+<div class="card pc"><h3>AI Call Analysis</h3><div class="t">Sales conversation analyzer</div><p>Web app that transcribes uploaded sales-call audio, then uses the Gemini API to produce a summary, sentiment, student interests and concerns, and follow-up recommendations, from upload to analysis.</p><div class="tags"><span class="tag">Gemini API</span><span class="tag">Prompt Engineering</span><span class="tag">Audio</span><span class="tag">JavaScript</span></div></div>
+<div class="card pc"><h3>Weather App</h3><div class="t">Live demo on Vercel</div><p>Real-time weather forecasting app built with React.js and the OpenWeather API, deployed on Vercel.</p><p><a class="btn p s" href="https://weatherfully.vercel.app/" target="_blank" rel="noopener">View live demo</a></p><div class="tags"><span class="tag">React.js</span><span class="tag">OpenWeather API</span><span class="tag">CSS</span></div></div>
+<div class="card pc"><span class="award">🏆 3rd place · 40+ teams · Innovate 2K25</span><h3>FitMe</h3><div class="t">Fitness and diet recommendation app</div><p>Responsive app with a BMI calculator that suggests calorie-based diets and workouts, plus food items and trainer profiles. I led the team and worked on the frontend and AI integration.</p><div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+</div>
+<div class="row" style="margin-top:28px"><a class="btn" href="https://github.com/suryaa200525" target="_blank" rel="noopener">See more on GitHub</a></div>
+</section>
+
+<!-- ===== EXPERIENCE & ACHIEVEMENTS: timeline + awards ===== -->
+<section id="experience" class="rv">
+<h2>Experience and achievements</h2>
+<p class="sub">Where I’ve worked, trained and been recognized.</p>
+<div class="abt">
+<div class="tl">
+<div class="it"><h3>Generative AI Engineer Training</h3><div class="d">Tech Panda · Jul 2026 – Present</div></div>
+<div class="it"><h3>Front-End Developer Intern</h3><div class="d">Greatify.ai, Chennai · Apr 2025 – May 2025</div><ul><li>Built 3 frontend projects with HTML, CSS, JavaScript, React.js and Tailwind CSS.</li><li>Worked with mentors on clean code and modern UI/UX; used Git, code reviews and task tracking.</li></ul></div>
+</div>
+<div class="card ach"><h3 style="margin-bottom:12px">Awards and certifications</h3><ul>
+<li>1st place – Pixel Perfect Web Dev Event, DEXTERO 2025, RMD Engineering College</li>
+<li>3rd place – Innovate 2K25 Inter-College Project Competition (FitMe)</li>
+<li>Academic Excellence Award – CGPA above 8.5</li>
+<li>Rajya Puraskar Award – Scouts and Guides, certified by the Governor of Tamil Nadu</li>
+<li>AI Fundamentals – IBM SkillsBuild</li>
+<li>Python – GUVI · Joy of Computing using Python – NPTEL · Web Development – Internshala</li></ul></div>
+</div>
+</section>
+
+<!-- ===== GALLERY: slides are created by script.js from the SL list ===== -->
+<section id="gallery" class="rv">
+<h2>Certificates and gallery</h2>
+<p class="sub">Drag to move, hover for details, click to view the full image.</p>
+<div class="mq" id="mq"><div class="mt" id="mt"></div></div>
+</section>
+
+<!-- ===== CONTACT: social links + message form ===== -->
+<section id="contact" class="rv">
+<h2>Contact</h2>
+<p class="sub">Open to Software Developer and Generative AI Engineer roles. Send a message and I’ll reply by email.</p>
+<div class="ct">
+<div>
+<a class="card ln" href="https://linkedin.com/in/suryaa20052501" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><div><b>LinkedIn</b><span>linkedin.com/in/suryaa20052501</span></div></a>
+<a class="card ln" href="https://github.com/suryaa200525" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><div><b>GitHub</b><span>github.com/suryaa200525</span></div></a>
+<a class="card ln" href="mailto:suryaa.vg25@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><span>suryaa.vg25@gmail.com</span></div></a>
+<a class="btn p" href="https://drive.google.com/file/d/1-R-VYo_AUFMA_lWyFJNjZySx8xkTvykA/view?usp=drivesdk" target="_blank" rel="noopener">Download resume</a>
+</div>
+<form id="f"><input id="fn" placeholder="Your name" required><input id="fe" type="email" placeholder="Your email" required><textarea id="fm" placeholder="Your message" required></textarea><button class="btn p" type="submit">Send message</button><div id="fs" role="status"></div></form>
+</div>
+</section>
+<footer>© 2026 Suryaa V G · Ayappakkam, Chennai</footer>
+
+<div class="lb" id="lb"><button class="lx" aria-label="Close">×</button><button class="lp" aria-label="Previous">‹</button><img alt=""><p><b></b><span></span></p><button class="lnx" aria-label="Next">›</button></div>
+
+<!-- ===== CHATBOT: logic is in script.js ===== -->
+<div id="cb">
+<div id="cw" class="x" role="dialog" aria-label="Chat about Suryaa">
+<div class="ch"><img src="images/suryaa.jpg" alt=""><b>Ask about Suryaa</b><button id="cx" aria-label="Close chat">×</button></div>
+<div id="ms"></div>
+<div class="qs" id="qs"></div>
+<form id="cfm"><input id="ci" placeholder="Ask about skills, projects…" autocomplete="off"><button aria-label="Send">➤</button></form>
+</div>
+<button id="cf" aria-label="Open chat">💬</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

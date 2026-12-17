@@ -1,0 +1,139 @@
+/* ===== 1. THEME COLORS =====
+   All colors are CSS variables. The light theme overrides them below,
+   so switching theme only changes the data-theme attribute on <html>.
+   Change --ac / --ac2 to restyle the whole site. */
+:root{--bg:#050b1e;--bg2:#0a1430;--card:#0d1a3b;--line:#1c2e5e;--tx:#e8eeff;--mu:#93a4cf;--ac:#4f8cff;--ac2:#22d3ee;--glow:rgba(79,140,255,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f3f7ff;--bg2:#e6eeff;--card:#fff;--line:#cdd9f5;--tx:#0b1b44;--mu:#4c5f8d;--ac:#1d56d8;--ac2:#0891b2;--glow:rgba(29,86,216,.25)}
+/* ===== 2. BASE / RESET ===== */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 'DM Sans',system-ui,sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+/* ===== 3. NAVBAR (sticky, blurred background) ===== */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:800 20px 'Sora',sans-serif}.logo span{color:var(--ac)}
+.links{display:flex;gap:6px;align-items:center}
+.links a{padding:6px 12px;border-radius:99px;color:var(--mu);font-weight:500;font-size:15px;transition:.25s}
+.links a:hover,.links a.on{color:var(--tx);background:var(--bg2)}
+.nr{display:flex;gap:10px;align-items:center}
+/* ===== 4. BUTTONS: .btn = outline, .p = gradient, .s = small ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font:600 15px 'DM Sans',sans-serif;transition:.25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ac)}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;box-shadow:0 8px 24px var(--glow)}
+.btn.s{padding:8px 14px;font-size:14px}
+#th{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font-size:18px}
+#mb{display:none;background:none;border:0;color:var(--tx);font-size:26px;cursor:pointer}
+/* ===== 5. SECTIONS & HEADINGS ===== */
+section{padding:96px 5vw;max-width:1180px;margin:0 auto}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.sub{color:var(--mu);max-width:60ch;margin:0 0 40px}
+/* ===== 6. HERO: two columns (text left, photo right) ===== */
+#home{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:48px}
+.hi{color:var(--ac2);font-weight:600}
+h1{font-size:clamp(40px,6vw,72px);margin:10px 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:600 clamp(18px,2.4vw,24px) 'Sora',sans-serif;min-height:1.6em}
+.role::after{content:"|";margin-left:2px;color:var(--ac);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{color:var(--mu);max-width:54ch;margin:18px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* Photo frame with a rotating gradient ring and floating badges */
+.pic{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:1}
+.pic::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,var(--ac),var(--ac2),transparent 60%,var(--ac));animation:sp 8s linear infinite;filter:blur(2px)}
+.pic img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;border:6px solid var(--bg);background:#fff}
+.badge{position:absolute;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:fl 5s ease-in-out infinite}
+.b1{left:-18px;bottom:16%}.b2{right:-10px;top:10%;animation-delay:-2.5s}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+/* ===== 7. CARDS, STATS, SKILL TAGS ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:.3s}
+.card:hover{border-color:var(--ac);box-shadow:0 12px 36px var(--glow);transform:translateY(-4px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:26px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats b{display:block;font:800 28px 'Sora',sans-serif;color:var(--ac)}.stats span{font-size:13px;color:var(--mu)}
+.abt{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.sk{margin-bottom:16px}.sk h3{font-size:15px;color:var(--mu);margin-bottom:10px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:6px 13px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-size:14px;transition:.2s}
+.tag:hover{border-color:var(--ac2);color:var(--ac2)}
+/* ===== 8. PROJECT CARDS ===== */
+.pc h3{font-size:19px;margin:10px 0}.pc p{color:var(--mu);font-size:15px;margin:0 0 14px}
+.pc .t{font-size:13px;color:var(--ac2);font-weight:600}
+.award{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:99px;background:var(--glow);font-size:12px;font-weight:600;color:var(--ac)}
+/* ===== 9. EXPERIENCE TIMELINE ===== */
+.tl{border-left:2px solid var(--line);padding-left:28px;margin-left:8px}
+.tl .it{position:relative;margin-bottom:34px}
+.tl .it::before{content:"";position:absolute;left:-37px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 5px var(--glow)}
+.tl h3{font-size:19px}.tl .d{color:var(--ac2);font-size:14px;font-weight:600}.tl p,.tl li{color:var(--mu);font-size:15px}.tl ul{padding-left:18px;margin:8px 0 0}
+.ach li{margin-bottom:8px}.ach ul{padding-left:18px;margin:0;color:var(--mu)}
+/* ===== GALLERY: a slowly moving strip of compact cards =====
+   The strip moves by itself, pauses on hover, and can be dragged with mouse or finger.
+   Images use object-fit:contain so the WHOLE image is always visible inside its card.
+   Hovering a card slides up its title and details; clicking opens the full-size viewer. */
+.mq{overflow:hidden;padding:6px 0;cursor:grab;user-select:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq.dg{cursor:grabbing}
+.mt{display:flex;gap:16px;width:max-content;will-change:transform}
+.gi{position:relative;flex:none;width:280px;height:200px;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
+.gi:hover,.gi:focus-visible{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 10px 28px var(--glow)}
+.gi img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(5,11,30,.94));color:#fff;transform:translateY(100%);transition:transform .3s}
+.gi:hover .ov,.gi:focus-visible .ov{transform:none}
+.ov b{display:block;font:700 13.5px 'Sora',sans-serif;line-height:1.3}.ov span{font-size:12px;opacity:.85}
+@media(hover:none){.ov{transform:none;padding-top:20px}.ov span{display:none}}
+/* Full-size viewer (opens when a card is clicked) */
+.lb{position:fixed;inset:0;z-index:9000;background:rgba(3,8,22,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.lb.o{display:flex}
+.lb img{max-width:min(94vw,1200px);max-height:78vh;object-fit:contain;border-radius:10px;background:#fff}
+.lb p{color:#fff;text-align:center;margin:0;max-width:70ch}.lb p b{display:block;font:700 18px 'Sora',sans-serif}.lb p span{opacity:.8;font-size:14px}
+.lb button{position:absolute;background:rgba(255,255,255,.14);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer}
+.lb .lx{top:calc(18px + env(safe-area-inset-top,0px));right:18px}.lb .lp{left:14px;top:50%}.lb .lnx{right:14px;top:50%}
+
+/* ===== 10. CONTACT SECTION & FORM ===== */
+.ct{display:grid;grid-template-columns:1fr 1.2fr;gap:36px}
+.ln{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:14px}
+.ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--bg2)}.ic svg{width:24px;height:24px}
+.ln b{display:block}.ln span{color:var(--mu);font-size:14px;word-break:break-all}
+form{display:grid;gap:14px}
+input,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:16px 'DM Sans',sans-serif;transition:.2s}
+input:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
+textarea{min-height:140px;resize:vertical}
+#fs{font-size:14px;color:var(--ac2);min-height:1.2em}
+footer{text-align:center;padding:32px 5vw;border-top:1px solid var(--line);color:var(--mu);font-size:14px}
+/* ===== 11. SCROLL REVEAL: .rv starts hidden, JS adds .in when visible ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* ===== 12. CUSTOM CURSOR (dot + trailing ring, desktop mouse only) ===== */
+#cur,#cd{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;display:none}
+#cur{width:8px;height:8px;background:var(--ac2);margin:-4px 0 0 -4px}
+#cd{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--ac);transition:width .25s,height .25s,margin .25s,background .25s}
+#cd.h{width:60px;height:60px;margin:-30px 0 0 -30px;background:var(--glow)}
+@media (hover:hover) and (pointer:fine){#cur,#cd{display:block}body,a,button{cursor:none}input,textarea{cursor:text}}
+/* ===== 13. CHATBOT (floating button + chat window) ===== */
+#cb{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70}
+#cf{width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:24px;box-shadow:0 10px 30px var(--glow);cursor:pointer;animation:pu 2.4s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 14px transparent,0 10px 30px var(--glow)}}
+#cw{position:absolute;right:0;bottom:70px;width:min(360px,calc(100vw - 40px));height:min(500px,70vh);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden;transform-origin:bottom right;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+#cw.x{transform:scale(.7);opacity:0;pointer-events:none}
+.ch{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.ch img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 20%;background:#fff}
+.ch b{flex:1;font-size:15px}.ch button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#ms{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.5;animation:mi .3s}
+@keyframes mi{from{opacity:0;transform:translateY(8px)}}
+.m.b{background:var(--bg2);border-bottom-left-radius:4px}.m.u{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.qs button{padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ac2);font-size:12.5px;cursor:pointer}
+.qs button:hover{background:var(--bg2)}
+#cfm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#cfm input{padding:10px 14px;font-size:14px}#cfm button{width:42px;border:0;border-radius:10px;background:var(--ac);color:#fff;cursor:pointer}
+/* ===== 14. RESPONSIVE: tablets and phones ===== */
+@media(max-width:860px){
+#home,.abt,.ct{grid-template-columns:1fr}.pic{order:-1;width:min(70%,300px)}section{padding:72px 5vw}
+#mb{display:block}.nr .btn{display:none}
+.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 5vw 16px;border-bottom:1px solid var(--line);display:none}
+.links.o{display:flex}}
+/* ===== 15. ACCESSIBILITY: turn off animation if the visitor prefers less motion ===== */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
